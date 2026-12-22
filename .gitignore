@@ -1,0 +1,7 @@
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+*.pem
+.env
+node_modules/
