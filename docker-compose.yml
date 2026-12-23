@@ -17,6 +17,7 @@ services:
     restart: unless-stopped
 
   api:
+    image: natwar74/three-tier-api:v1
     build: ./backend
     environment:
       DB_PASSWORD: ${DB_PASSWORD}
@@ -28,6 +29,7 @@ services:
     restart: unless-stopped
 
   web:
+    image: natwar74/three-tier-web:v1
     build: ./frontend
     ports:
       - "127.0.0.1:8081:80"
