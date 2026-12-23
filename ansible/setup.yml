@@ -1,0 +1,22 @@
+- name: Server setup
+  hosts: localhost
+  connection: local
+  become: true
+  tasks:
+    - name: Install packages
+      ansible.builtin.apt:
+        name: [docker.io, docker-compose-v2, git]
+        state: present
+        update_cache: true
+
+    - name: Start Docker
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Add ubuntu user to docker group
+      ansible.builtin.user:
+        name: ubuntu
+        groups: docker
+        append: true
