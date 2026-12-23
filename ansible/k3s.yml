@@ -1,0 +1,31 @@
+- name: Install k3s
+  hosts: localhost
+  connection: local
+  become: true
+  tasks:
+    - name: Install k3s
+      ansible.builtin.shell: curl -sfL https://get.k3s.io | sh -
+      args:
+        creates: /usr/local/bin/k3s
+
+    - name: Create kube folder
+      ansible.builtin.file:
+        path: /home/ubuntu/.kube
+        state: directory
+        owner: ubuntu
+        group: ubuntu
+        mode: "0700"
+
+    - name: Copy kubeconfig
+      ansible.builtin.copy:
+        src: /etc/rancher/k3s/k3s.yaml
+        dest: /home/ubuntu/.kube/config
+        remote_src: true
+        owner: ubuntu
+        group: ubuntu
+        mode: "0600"
+
+    - name: Set KUBECONFIG
+      ansible.builtin.lineinfile:
+        path: /home/ubuntu/.bashrc
+        line: export KUBECONFIG=$HOME/.kube/config
