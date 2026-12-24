@@ -1,0 +1,24 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: three-tier-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: three-tier
+      rules:
+        - alert: ApiReplicaDown
+          expr: kube_deployment_status_replicas_available{namespace="default",deployment="api"} < 2
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "API ke 2 se kam pods chal rahe hain"
+        - alert: PodRestarting
+          expr: increase(kube_pod_container_status_restarts_total{namespace="default"}[10m]) > 2
+          labels:
+            severity: warning
+          annotations:
+            summary: "Pod baar baar restart ho raha hai"
